@@ -2,6 +2,10 @@ package com.procura.api.organization;
 
 import java.time.Instant;
 import java.util.UUID;
+import java.util.HashSet;
+import java.util.Set;
+
+import com.procura.api.access.Role;
 
 import com.procura.api.identity.UserAccount;
 
@@ -15,6 +19,9 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
@@ -39,6 +46,13 @@ public class OrganizationMembership {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "user_id", nullable = false)
     private UserAccount user;
+
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(
+            name = "membership_roles",
+            joinColumns = @JoinColumn(name = "membership_id"),
+            inverseJoinColumns = @JoinColumn(name = "role_id"))
+    private Set<Role> roles = new HashSet<>();
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
@@ -78,4 +92,5 @@ public class OrganizationMembership {
     public Organization getOrganization() { return organization; }
     public UserAccount getUser() { return user; }
     public MembershipStatus getStatus() { return status; }
+    public Set<Role> getRoles() { return Set.copyOf(roles); }
 }
