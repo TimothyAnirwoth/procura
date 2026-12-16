@@ -78,4 +78,23 @@ class MasterDataPersistenceTest {
         assertThat(departmentRepository.findByOrganizationIdAndId(
                 second.getId(), department.getId())).isEmpty();
     }
-}
+
+    @Test
+    void itemCannotReferenceAUnitOwnedByAnotherOrganization() {
+        Organization first = organizationRepository.saveAndFlush(
+                new Organization("Item Owner", "ITEM-OWNER"));
+        Organization second = organizationRepository.saveAndFlush(
+                new Organization("Unit Owner", "UNIT-OWNER"));
+        UnitOfMeasure foreignUnit = unitRepository.saveAndFlush(
+                new UnitOfMeasure(second, "Kilogram", "kg"));
+
+        assertThatThrownBy(() -> jdbcTemplate.update(
+                """
+                INSERT INTO items (id, organization_id, sku, name, unit_of_measure_id)
+                VALUES (?, ?, ?, ?, ?)
+                """,
+                UUID.randomUUID(), first.getId(), "CROSS-001", "Invalid cross-tenant item",
+                foreignUnit.getId()))
+                .isInstanceOf(DataIntegrityViolationException.class);
+    }
+\n}
