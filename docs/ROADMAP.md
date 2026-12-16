@@ -27,7 +27,10 @@ Milestones are sequential. Each milestone has an explicit completion gate; do no
 
 ## M3 — Database and persistence model
 - [x] Model organization, user, membership, role, and permission tables.
-- [ ] Model departments, warehouses, items, and suppliers.
+- [x] Model departments, warehouses, items, units of measure, and suppliers.
+- [x] Scope master-data identifiers and repository lookups by organization.
+- [x] Enforce same-organization item/unit relationships with a composite foreign key.
+- [x] Add PostgreSQL persistence tests for master data and cross-organization isolation.
 - [ ] Model requisitions, approvals, and purchase orders.
 - [ ] Model goods receipts, balances, and stock movements.
 - [ ] Model audit events.
