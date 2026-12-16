@@ -84,9 +84,9 @@ See:
 
 ## Development status
 
-**Current milestone: M2 — Backend foundation (in progress)**
+**Current milestone: M3 — Database and persistence model**
 
-The product and architecture baseline is committed. The initial Spring Boot API skeleton, local PostgreSQL Compose service, and API CI workflow are now in place. Backend foundation work continues until database connectivity, migrations, and automated checks are verified.
+The Spring Boot API foundation is in place and its PostgreSQL-backed CI checks pass. Initial organization, user, membership, role, and permission tables are implemented through Flyway migrations; the wider procurement and inventory schema is being developed next.
 
 ## Intended repository layout
 
