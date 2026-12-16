@@ -31,7 +31,9 @@ Milestones are sequential. Each milestone has an explicit completion gate; do no
 - [x] Scope master-data identifiers and repository lookups by organization.
 - [x] Enforce same-organization item/unit relationships with a composite foreign key.
 - [x] Add PostgreSQL persistence tests for master data and cross-organization isolation.
-- [ ] Model requisitions, approvals, and purchase orders.
+- [x] Model requisitions, approval decisions, purchase orders, and their lines.
+- [x] Enforce organization-consistent department, item, supplier, requisition, and order relationships.
+- [x] Add PostgreSQL integration coverage for the requisition-to-order schema and tenant constraints.
 - [ ] Model goods receipts, balances, and stock movements.
 - [ ] Model audit events.
 - [x] Add initial identity constraints, indexes, and membership relationships.
