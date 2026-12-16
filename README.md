@@ -84,9 +84,9 @@ See:
 
 ## Development status
 
-**Current milestone: M1 — Product and architecture foundation**
+**Current milestone: M2 — Backend foundation (in progress)**
 
-The repository is being established before application code is generated. Implementation milestones will be completed and verified incrementally.
+The product and architecture baseline is committed. The initial Spring Boot API skeleton, local PostgreSQL Compose service, and API CI workflow are now in place. Backend foundation work continues until database connectivity, migrations, and automated checks are verified.
 
 ## Intended repository layout
 
