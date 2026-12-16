@@ -6,6 +6,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 import com.procura.api.access.Role;
+import com.procura.api.access.RoleScope;
 
 import com.procura.api.identity.UserAccount;
 
@@ -93,4 +94,11 @@ public class OrganizationMembership {
     public UserAccount getUser() { return user; }
     public MembershipStatus getStatus() { return status; }
     public Set<Role> getRoles() { return Set.copyOf(roles); }
+
+    public void assignRole(Role role) {
+        if (role.getScope() != RoleScope.ORGANIZATION) {
+            throw new IllegalArgumentException("Only organization-scoped roles can be assigned to memberships.");
+        }
+        roles.add(role);
+    }
 }
