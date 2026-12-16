@@ -1,11 +1,15 @@
 package com.procura.api.persistence;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+import java.util.UUID;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.procura.api.masterdata.*;
@@ -16,6 +20,7 @@ import com.procura.api.organization.OrganizationRepository;
 @Transactional
 class MasterDataPersistenceTest {
     @Autowired private OrganizationRepository organizationRepository;
+    @Autowired private JdbcTemplate jdbcTemplate;
     @Autowired private DepartmentRepository departmentRepository;
     @Autowired private WarehouseRepository warehouseRepository;
     @Autowired private UnitOfMeasureRepository unitRepository;
