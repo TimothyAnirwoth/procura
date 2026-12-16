@@ -86,7 +86,7 @@ See:
 
 **Current milestone: M3 — Database and persistence model**
 
-The Spring Boot API foundation is in place and its PostgreSQL-backed CI checks pass. Initial organization, user, membership, role, and permission tables are implemented through Flyway migrations; the wider procurement and inventory schema is being developed next.
+The Spring Boot API foundation and initial identity/access persistence model are in place. Organization-scoped departments, warehouses, units of measure, catalogue items, and suppliers have now been added through Flyway migrations, with PostgreSQL integration coverage for tenant-scoped lookups and cross-organization item/unit isolation. The latest master-data CI run is being verified.
 
 ## Intended repository layout
 
