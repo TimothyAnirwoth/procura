@@ -8,6 +8,10 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.jdbc.core.JdbcTemplate;
 
+import com.procura.api.access.Permission;
+import com.procura.api.access.Role;
+import com.procura.api.access.RoleRepository;
+import com.procura.api.access.RoleScope;
 import com.procura.api.identity.UserAccount;
 import com.procura.api.identity.UserAccountRepository;
 import com.procura.api.organization.Organization;
@@ -21,6 +25,9 @@ class IdentityPersistenceTest {
 
     @Autowired
     private JdbcTemplate jdbcTemplate;
+
+    @Autowired
+    private RoleRepository roleRepository;
 
     @Autowired
     private OrganizationRepository organizationRepository;
@@ -40,6 +47,12 @@ class IdentityPersistenceTest {
 
         assertThat(roleCount).isEqualTo(7);
         assertThat(permissionCount).isEqualTo(15);
+
+        Role organizationAdmin = roleRepository.findByCode("ORG_ADMIN").orElseThrow();
+        assertThat(organizationAdmin.getScope()).isEqualTo(RoleScope.ORGANIZATION);
+        assertThat(organizationAdmin.getPermissions())
+                .extracting(Permission::getCode)
+                .contains("organization.manage", "requisition.approve");
     }
 
     @Test
@@ -49,13 +62,18 @@ class IdentityPersistenceTest {
         UserAccount user = userAccountRepository.save(
                 new UserAccount("admin@example.test", "test-only-password-hash"));
 
-        OrganizationMembership membership = membershipRepository.save(
-                new OrganizationMembership(organization, user));
+        OrganizationMembership membership = new OrganizationMembership(organization, user);
+        membership.assignRole(roleRepository.findByCode("ORG_ADMIN").orElseThrow());
+        membership = membershipRepository.save(membership);
 
         assertThat(organization.getId()).isNotNull();
         assertThat(user.getId()).isNotNull();
         assertThat(membership.getId()).isNotNull();
-        assertThat(membershipRepository.findByOrganizationIdAndUserId(
-                organization.getId(), user.getId())).isPresent();
+        OrganizationMembership persistedMembership = membershipRepository
+                .findByOrganizationIdAndUserId(organization.getId(), user.getId())
+                .orElseThrow();
+        assertThat(persistedMembership.getRoles())
+                .extracting(Role::getCode)
+                .containsExactly("ORG_ADMIN");
     }
 }
