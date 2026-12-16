@@ -8,7 +8,7 @@ Milestones are sequential. Each milestone has an explicit completion gate; do no
 - [x] Choose modular monolith architecture.
 - [x] Document multi-tenancy and security principles.
 - [x] Define conceptual domain model.
-- [ ] Review repository and documentation baseline.
+- [x] Review repository and documentation baseline.
 
 **Exit gate:** Requirements, architecture, domain model, and roadmap are coherent and committed.
 
@@ -17,8 +17,8 @@ Milestones are sequential. Each milestone has an explicit completion gate; do no
 - [x] Generate Maven Spring Boot application.
 - [x] Establish initial package boundaries.
 - [x] Configure environment-based application settings.
-- [ ] Add PostgreSQL connectivity.
-- [ ] Add Flyway baseline migration.
+- [x] Add PostgreSQL connectivity and verify it against PostgreSQL 16 in CI.
+- [x] Add versioned Flyway migrations.
 - [x] Add request validation and consistent error handling.
 - [x] Add health and readiness endpoints.
 - [x] Add backend test foundation and API CI workflow.
@@ -26,13 +26,13 @@ Milestones are sequential. Each milestone has an explicit completion gate; do no
 **Exit gate:** Application starts, connects to PostgreSQL, applies migrations, exposes health/readiness, and passes automated checks.
 
 ## M3 — Database and persistence model
-- [ ] Model organization, user, membership, role, and permission.
+- [x] Model organization, user, membership, role, and permission tables.
 - [ ] Model departments, warehouses, items, and suppliers.
 - [ ] Model requisitions, approvals, and purchase orders.
 - [ ] Model goods receipts, balances, and stock movements.
 - [ ] Model audit events.
-- [ ] Add constraints, indexes, and tenant-consistent relationships.
-- [ ] Test migrations against PostgreSQL.
+- [x] Add initial identity constraints, indexes, and membership relationships.
+- [x] Apply migrations and verify identity persistence against PostgreSQL 16 in CI.
 
 **Exit gate:** Schema is reproducible and persistence integration tests pass.
 
