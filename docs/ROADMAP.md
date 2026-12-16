@@ -13,15 +13,15 @@ Milestones are sequential. Each milestone has an explicit completion gate; do no
 **Exit gate:** Requirements, architecture, domain model, and roadmap are coherent and committed.
 
 ## M2 — Backend foundation
-- [ ] Pin Java and Spring Boot versions.
-- [ ] Generate Maven Spring Boot application.
-- [ ] Establish package/module boundaries.
-- [ ] Configure environment-based application settings.
+- [x] Pin Java 21 and Spring Boot 3.5.0.
+- [x] Generate Maven Spring Boot application.
+- [x] Establish initial package boundaries.
+- [x] Configure environment-based application settings.
 - [ ] Add PostgreSQL connectivity.
 - [ ] Add Flyway baseline migration.
-- [ ] Add request validation and consistent error handling.
-- [ ] Add health and readiness endpoints.
-- [ ] Add backend unit-test and integration-test foundations.
+- [x] Add request validation and consistent error handling.
+- [x] Add health and readiness endpoints.
+- [x] Add backend test foundation and API CI workflow.
 
 **Exit gate:** Application starts, connects to PostgreSQL, applies migrations, exposes health/readiness, and passes automated checks.
 
