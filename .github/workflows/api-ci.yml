@@ -16,6 +16,24 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: procura
+          POSTGRES_USER: procura
+          POSTGRES_PASSWORD: procura
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U procura -d procura"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: jdbc:postgresql://localhost:5432/procura
+      DATABASE_USERNAME: procura
+      DATABASE_PASSWORD: procura
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
