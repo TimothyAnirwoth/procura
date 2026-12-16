@@ -97,4 +97,5 @@ class MasterDataPersistenceTest {
                 foreignUnit.getId()))
                 .isInstanceOf(DataIntegrityViolationException.class);
     }
-\n}
+
+}
