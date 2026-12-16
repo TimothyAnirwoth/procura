@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.jdbc.core.JdbcTemplate;
 
 import com.procura.api.identity.UserAccount;
 import com.procura.api.identity.UserAccountRepository;
@@ -19,6 +20,9 @@ import com.procura.api.organization.OrganizationRepository;
 class IdentityPersistenceTest {
 
     @Autowired
+    private JdbcTemplate jdbcTemplate;
+
+    @Autowired
     private OrganizationRepository organizationRepository;
 
     @Autowired
@@ -26,6 +30,17 @@ class IdentityPersistenceTest {
 
     @Autowired
     private OrganizationMembershipRepository membershipRepository;
+
+    @Test
+    void flywaySeedsDefaultOrganizationRolesAndPermissions() {
+        Integer roleCount = jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM roles", Integer.class);
+        Integer permissionCount = jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM permissions", Integer.class);
+
+        assertThat(roleCount).isEqualTo(7);
+        assertThat(permissionCount).isEqualTo(15);
+    }
 
     @Test
     void persistsOrganizationUserAndMembership() {
