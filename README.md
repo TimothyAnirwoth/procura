@@ -86,7 +86,7 @@ See:
 
 **Current milestone: M3 — Database and persistence model**
 
-The Spring Boot API foundation and initial identity/access persistence model are in place. Organization-scoped departments, warehouses, units of measure, catalogue items, and suppliers have now been added through Flyway migrations, with PostgreSQL integration coverage for tenant-scoped lookups and cross-organization item/unit isolation. The latest master-data CI run is being verified.
+The Spring Boot API foundation and initial identity/access persistence model are in place. Organization-scoped departments, warehouses, units of measure, catalogue items, suppliers, purchase requisitions, approval decisions, and purchase orders have been added through Flyway migrations. PostgreSQL integration tests cover tenant-scoped master data, cross-organization relationship constraints, and the requisition-to-order persistence structure. The latest CI run is pending verification.
 
 ## Intended repository layout
 
