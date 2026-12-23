@@ -9,6 +9,8 @@ import com.procura.api.identity.UserAccount;
 import com.procura.api.identity.UserAccountRepository;
 import com.procura.api.masterdata.Department;
 import com.procura.api.masterdata.DepartmentRepository;
+import com.procura.api.masterdata.Item;
+import com.procura.api.masterdata.ItemRepository;
 import com.procura.api.organization.MembershipStatus;
 import com.procura.api.organization.Organization;
 import com.procura.api.organization.OrganizationMembership;
@@ -21,6 +23,7 @@ public class ProcurementWorkflowService {
     private final OrganizationMembershipRepository membershipRepository;
     private final UserAccountRepository userAccountRepository;
     private final DepartmentRepository departmentRepository;
+    private final ItemRepository itemRepository;
     private final PurchaseRequisitionRepository requisitionRepository;
     private final ApprovalDecisionRepository approvalDecisionRepository;
 
@@ -29,12 +32,14 @@ public class ProcurementWorkflowService {
             OrganizationMembershipRepository membershipRepository,
             UserAccountRepository userAccountRepository,
             DepartmentRepository departmentRepository,
+            ItemRepository itemRepository,
             PurchaseRequisitionRepository requisitionRepository,
             ApprovalDecisionRepository approvalDecisionRepository) {
         this.organizationRepository = organizationRepository;
         this.membershipRepository = membershipRepository;
         this.userAccountRepository = userAccountRepository;
         this.departmentRepository = departmentRepository;
+        this.itemRepository = itemRepository;
         this.requisitionRepository = requisitionRepository;
         this.approvalDecisionRepository = approvalDecisionRepository;
     }
@@ -54,6 +59,20 @@ public class ProcurementWorkflowService {
         }
         return requisitionRepository.save(new PurchaseRequisition(
                 organization, department, membership.getUser(), requisitionNumber, justification));
+    }
+
+    @Transactional
+    public PurchaseRequisition addLine(
+            UUID organizationId, UUID requisitionId, UUID actorUserId, UUID itemId,
+            String description, java.math.BigDecimal quantity, java.math.BigDecimal estimatedUnitCost) {
+        requirePermission(organizationId, actorUserId, "requisition.create");
+        PurchaseRequisition requisition = requisitionRepository.findForUpdate(organizationId, requisitionId)
+                .orElseThrow(() -> new IllegalArgumentException("Requisition not found in this organization."));
+        Item item = itemId == null ? null : itemRepository.findByOrganizationIdAndId(organizationId, itemId)
+                .orElseThrow(() -> new IllegalArgumentException("Item not found in this organization."));
+        requisition.addLine(new RequisitionLine(
+                requisition.getOrganization(), item, description, quantity, estimatedUnitCost));
+        return requisition;
     }
 
     @Transactional
