@@ -68,8 +68,30 @@ public class PurchaseRequisition {
     }
 
     public void addLine(RequisitionLine line) {
+        if (status != RequisitionStatus.DRAFT) {
+            throw new IllegalStateException("Only draft requisitions can be changed.");
+        }
         lines.add(line);
         line.setRequisition(this);
+    }
+
+    public void submit() {
+        if (status != RequisitionStatus.DRAFT) {
+            throw new IllegalStateException("Only draft requisitions can be submitted.");
+        }
+        if (lines.isEmpty()) {
+            throw new IllegalStateException("A requisition must contain at least one line.");
+        }
+        status = RequisitionStatus.SUBMITTED;
+        submittedAt = Instant.now();
+    }
+
+    public void recordDecision(ApprovalDecisionType decision) {
+        if (status != RequisitionStatus.SUBMITTED) {
+            throw new IllegalStateException("Only submitted requisitions can be decided.");
+        }
+        status = decision == ApprovalDecisionType.APPROVED
+                ? RequisitionStatus.APPROVED : RequisitionStatus.REJECTED;
     }
 
     @PrePersist
