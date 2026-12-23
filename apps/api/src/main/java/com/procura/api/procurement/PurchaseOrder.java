@@ -74,8 +74,28 @@ public class PurchaseOrder {
     }
 
     public void addLine(PurchaseOrderLine line) {
+        if (status != PurchaseOrderStatus.DRAFT) {
+            throw new IllegalStateException("Only draft purchase orders can be changed.");
+        }
         lines.add(line);
         line.setPurchaseOrder(this);
+    }
+
+    public void issue() {
+        if (status != PurchaseOrderStatus.DRAFT) {
+            throw new IllegalStateException("Only draft purchase orders can be issued.");
+        }
+        if (lines.isEmpty()) {
+            throw new IllegalStateException("A purchase order must contain at least one line.");
+        }
+        status = PurchaseOrderStatus.ISSUED;
+    }
+
+    public void cancel() {
+        if (status != PurchaseOrderStatus.DRAFT && status != PurchaseOrderStatus.ISSUED) {
+            throw new IllegalStateException("Only draft or issued purchase orders can be cancelled.");
+        }
+        status = PurchaseOrderStatus.CANCELLED;
     }
 
     @PrePersist
