@@ -87,7 +87,7 @@ public class ProcurementWorkflowService {
                 .orElseThrow(() -> new IllegalArgumentException("Item not found in this organization."));
         requisition.addLine(new RequisitionLine(
                 requisition.getOrganization(), item, description, quantity, estimatedUnitCost));
-        return requisition;
+        return requisitionRepository.saveAndFlush(requisition);
     }
 
     @Transactional
