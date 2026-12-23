@@ -15,6 +15,7 @@ public interface PurchaseOrderRepository extends JpaRepository<PurchaseOrder, UU
     List<PurchaseOrder> findAllByOrganizationIdOrderByCreatedAtDesc(UUID organizationId);
     Optional<PurchaseOrder> findByOrganizationIdAndId(UUID organizationId, UUID id);
     Optional<PurchaseOrder> findByOrganizationIdAndRequisitionId(UUID organizationId, UUID requisitionId);
+    boolean existsByOrganizationIdAndRequisitionId(UUID organizationId, UUID requisitionId);
     boolean existsByOrganizationIdAndPurchaseOrderNumber(UUID organizationId, String purchaseOrderNumber);
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
